@@ -181,6 +181,7 @@ mark { background: var(--mark); color: inherit; padding: 0.06em 0.22em; margin: 
 .certs:last-child { margin-bottom: 0; }
 .certs li { color: var(--soft); line-height: 1.45; }
 .certs strong { display: block; color: var(--ink); }
+.certs a { color: var(--green); padding-block: 0.3em; white-space: nowrap; }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--green); color: #fff; padding-block: var(--gap-section); }
