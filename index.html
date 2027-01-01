@@ -47,7 +47,7 @@
         <label><input type="radio" name="role" value="lead"><span>AI &amp; Automation Lead</span></label>
       </div>
       <button class="run" id="run" type="button">Run the bot</button>
-      <p class="hint">It reads this page and fills in your screening notes. About 15 seconds.</p>
+      <p class="hint">It reads this page and fills in your screening notes. About 20 seconds.</p>
     </fieldset>
     <p class="plain"><a href="#work">Browse the work myself</a> <a href="Himanshu-Garg-Resume.pdf" download>Download the resume</a></p>
   </div>
@@ -55,7 +55,7 @@
   <aside class="notes" id="notes" aria-labelledby="notes-t">
     <header><h2 id="notes-t">Screening notes</h2><p class="state" id="state">Waiting for the bot</p></header>
     <dl id="fields">
-      <div><dt>Candidate</dt><dd></dd></div><div><dt>Current role</dt><dd></dd></div><div><dt>Experience</dt><dd></dd></div><div><dt>Best evidence</dt><dd></dd></div><div><dt>Tools</dt><dd></dd></div><div><dt>Credentials</dt><dd></dd></div>
+      <div><dt>Candidate</dt><dd></dd></div><div><dt>Current role</dt><dd></dd></div><div><dt>Experience</dt><dd></dd></div><div><dt>Best evidence</dt><dd></dd></div><div><dt>Also relevant</dt><dd></dd></div><div><dt>Tools</dt><dd></dd></div><div><dt>Credentials</dt><dd></dd></div>
     </dl>
     <div class="after" id="after" hidden><button type="button" id="copy">Copy notes</button><a href="mailto:himanshu13103432@gmail.com">Email Himanshu</a><button type="button" id="again" class="ghost">Try another role</button></div>
     <button type="button" class="skiprun" id="skiprun" hidden>Skip to the result</button>
@@ -63,7 +63,7 @@
 </section>
 
 <section class="work" id="work" aria-labelledby="w">
-  <h2 class="big" id="w">Six problems, sorted</h2>
+  <h2 class="big" id="w">Seven problems, sorted</h2>
 
   <article class="card tangerine" id="invoices">
     <div class="art inv" aria-hidden="true"><i class="pg p3"></i><i class="pg p2"></i><div class="pg p1"><b></b><u></u><u></u><s></s><s></s><s></s><s></s><em></em><span class="beam"></span></div><div class="erp"><i></i><i></i><i></i><i></i></div></div>
@@ -80,10 +80,20 @@
     <div class="art dots" aria-hidden="true"><svg viewBox="0 0 400 400"></svg></div>
     <div class="txt">
       <h3>Keeping AI tools running for everyone</h3>
-      <p>I run provisioning, role-based permissions and usage controls for Genesys’s approved AI tools, and manage every incident through to a fix. I also build AI pipelines, and proofs of concept that connect AI tools to internal systems.</p>
+      <p>I run provisioning, role-based permissions and usage controls for Genesys’s approved AI tools, and manage every incident through to a fix. I also build proofs of concept that connect AI tools to internal systems.</p>
       <p class="win" data-x="ai">AI tools administered for 5,000+ users, with 200+ incidents resolved end to end</p>
       <p>Those incidents range from IAM and SSO access to entitlements and broken connectors.</p>
-      <p class="kit" data-x="ai-tools">Claude, ChatGPT Enterprise, MCP, AI pipelines, IAM and SSO</p><p class="at">Genesys, current</p>
+      <p class="kit" data-x="ai-tools">Claude, ChatGPT Enterprise, MCP, IAM and SSO</p><p class="at">Genesys, current</p>
+    </div>
+  </article>
+
+  <article class="card mint" id="ai-pipeline">
+    <div class="art pub" aria-hidden="true"><svg viewBox="0 0 400 300"><path d="M104 62C150 62 138 150 168 150M104 150H168M104 238C150 238 138 150 168 150M232 150H286"/><g class="in-tile"><rect x="12" y="38" width="92" height="48" rx="6"/><text x="58" y="68">Skill</text></g><g class="in-tile"><rect x="12" y="126" width="92" height="48" rx="6"/><text x="58" y="156">Plugin</text></g><g class="in-tile"><rect x="12" y="214" width="92" height="48" rx="6"/><text x="58" y="244">Skill</text></g><circle class="gate" cx="200" cy="150" r="33"/><path class="tickmark" d="m184 151 11 12 21-25"/><rect class="shelf" x="286" y="46" width="102" height="208" rx="8"/><text x="337" y="80">Claude</text><g class="slots"><rect x="304" y="98" width="28" height="28" rx="4"/><rect x="342" y="98" width="28" height="28" rx="4"/><rect x="304" y="138" width="28" height="28" rx="4"/><rect x="342" y="138" width="28" height="28" rx="4"/><rect x="304" y="178" width="28" height="28" rx="4"/><rect x="342" y="178" width="28" height="28" rx="4"/></g></svg></div>
+    <div class="txt">
+      <h3>Sharing Claude skills with no safe route</h3>
+      <p>Business teams at Genesys build their own skills and plugins for Claude. They need a controlled way to release them and keep them up to date.</p>
+      <p class="win" data-x="pipeline">Built the AI Artifact Publishing pipeline: a governed, secure route for business teams to publish and maintain their Claude skills and plugins</p>
+      <p class="kit" data-x="pipeline-tools">Claude, skills and plugins, AI pipelines</p><p class="at">Genesys, current</p>
     </div>
   </article>
 
@@ -136,14 +146,14 @@
     <li><h3>Infosys</h3><p class="when">Aug 2017 to Feb 2020</p><p>Systems Engineer, then Senior Systems Engineer from July 2019.</p><p>10+ automated processes for a leading banking client, plus HR joiner and leaver automation.</p></li>
     <li><h3>PTC</h3><p class="when">Mar 2020 to Oct 2023</p><p>RPA Developer, then Senior RPA Developer from May 2022.</p><p>The full RPA lifecycle for Finance and Sales: discovery, feasibility, design, build, UAT and production support.</p><p>Built the Accounts Payable solution that has processed 10,000+ invoices, and automated Salesforce quotes end to end.</p></li>
     <li><h3>Genesys</h3><p class="when">Oct 2023 to present</p><p data-x="now">Sr. Application Developer at Genesys</p>
-      <ul><li><b>AI operations.</b> I run the AI tools 5,000+ people use: access, permissions, usage controls and incident management, with 200+ incidents resolved so far.</li><li><b>AI pipelines.</b> I build AI pipelines, and proofs of concept that connect AI tools to internal systems and data.</li><li><b>Automation platform.</b> I designed the shared Python repository and its CI/CD, delivered the first end-to-end automation on it, and review 10 to 12 pull requests a month.</li><li><b>Production automation.</b> I automated service order review and Salesforce billing schedules, and still build and support Automation Anywhere bots.</li></ul></li>
+      <ul><li><b>AI operations.</b> I run the AI tools 5,000+ people use: access, permissions, usage controls and incident management, with 200+ incidents resolved so far.</li><li><b>AI pipelines.</b> I built the AI Artifact Publishing pipeline, a governed and secure route for business teams to publish and maintain their Claude skills and plugins.</li><li><b>Automation platform.</b> I designed the shared Python repository and its CI/CD, delivered the first end-to-end automation on it, and review 10 to 12 pull requests a month.</li><li><b>Production automation.</b> I automated service order review and Salesforce billing schedules, and still build and support Automation Anywhere bots.</li></ul></li>
   </ol>
 </section>
 
 <section class="skills" id="skills" aria-labelledby="s">
   <h2 class="big" id="s">Ask the bot where I used it</h2>
   <div class="chips" id="chips">
-    <button type="button" data-go="invoices">Automation Anywhere</button><button type="button" data-go="invoices">Document Automation</button><button type="button" data-go="python-platform">Python</button><button type="button" data-go="ai-platforms">Claude</button><button type="button" data-go="ai-platforms">ChatGPT Enterprise</button><button type="button" data-go="ai-platforms">MCP</button><button type="button" data-go="python-platform">Playwright</button><button type="button" data-go="python-platform">GitHub</button><button type="button" data-go="python-platform">CI/CD</button><button type="button" data-go="python-platform">REST APIs</button><button type="button" data-go="salesforce-quotes">Salesforce CPQ</button><button type="button" data-go="invoices">Oracle ERP</button><button type="button" data-go="ai-platforms">AI pipelines</button><button type="button" data-go="ai-platforms">IAM and SSO</button><button type="button" data-go="regression-suite">MetaBots</button><button type="button" data-go="python-platform">Cursor</button>
+    <button type="button" data-go="invoices">Automation Anywhere</button><button type="button" data-go="invoices">Document Automation</button><button type="button" data-go="python-platform">Python</button><button type="button" data-go="ai-platforms">Claude</button><button type="button" data-go="ai-platforms">ChatGPT Enterprise</button><button type="button" data-go="ai-platforms">MCP</button><button type="button" data-go="python-platform">Playwright</button><button type="button" data-go="python-platform">GitHub</button><button type="button" data-go="python-platform">CI/CD</button><button type="button" data-go="python-platform">REST APIs</button><button type="button" data-go="salesforce-quotes">Salesforce CPQ</button><button type="button" data-go="invoices">Oracle ERP</button><button type="button" data-go="ai-pipeline">AI pipelines</button><button type="button" data-go="ai-platforms">IAM and SSO</button><button type="button" data-go="regression-suite">MetaBots</button><button type="button" data-go="python-platform">Cursor</button>
   </div>
   <p class="also">Also in my toolkit: SQL, SQL Server, PostgreSQL, prompt design and evaluation, agentic automation patterns, incident management. Building up now: AWS, Terraform and observability.</p>
 </section>

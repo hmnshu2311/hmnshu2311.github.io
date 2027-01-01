@@ -54,7 +54,7 @@ h1{font-size:clamp(2.35rem,6vw,6rem);line-height:1.42;margin-top:-.2em}
 .card h3{font:400 clamp(1.4rem,2.7vw,2.6rem)/1.45 var(--big);text-wrap:balance;margin-bottom:.7rem}
 .card p{font-size:clamp(1.0625rem,1.2vw,1.1875rem)}.card p+p{margin-top:.8rem}.card .win{font-weight:700;font-size:clamp(1.25rem,1.65vw,1.5625rem);line-height:1.35}
 .card .kit{margin-top:1.2rem}.card .at{margin-top:.15rem!important;opacity:.8}
-.sun{background:var(--sun)}.violet{background:var(--violet);color:#fff}.tangerine{background:var(--tangerine)}.sky{background:var(--sky)}.pink{background:var(--pink)}.ink{background:var(--ink);color:#fff}
+.sun{background:var(--sun)}.violet{background:var(--violet);color:#fff}.tangerine{background:var(--tangerine)}.sky{background:var(--sky)}.pink{background:var(--pink)}.mint{background:#8fe3bd}.ink{background:var(--ink);color:#fff}
 @media(min-width:60rem) and (min-height:42rem){.card{position:sticky;top:calc(4.6rem + var(--i)*.7rem);min-height:calc(100vh - 10.5rem);max-height:46rem}}
 .art{order:2;position:relative;min-height:clamp(15rem,34vw,27rem);display:grid;place-items:center}
 .art svg{width:100%;max-width:27rem;height:auto;display:block}
@@ -72,6 +72,9 @@ h1{font-size:clamp(2.35rem,6vw,6rem);line-height:1.42;margin-top:-.2em}
 .list{width:min(100%,23rem);background:#fff;border:2.5px solid var(--ink);padding:1.6rem;display:grid;gap:1.25rem}.list p{display:flex;gap:1rem;align-items:center;margin:0!important}.list i{width:2rem;height:2rem;border:2.5px solid var(--ink);flex:none;position:relative}.list u{height:.7rem;background:var(--ink);opacity:.22;flex:1}.list p:nth-child(even) u{margin-right:22%}
 .list i::after{content:"";position:absolute;inset:.05rem .5rem .4rem;border:solid var(--violet);border-width:0 .32rem .32rem 0;transform:rotate(42deg)}.in .list i::after{animation:tick 5s infinite}.list p:nth-child(2) i::after{animation-delay:.45s}.list p:nth-child(3) i::after{animation-delay:.9s}.list p:nth-child(4) i::after{animation-delay:1.35s}.list p:nth-child(5) i::after{animation-delay:1.8s}
 @keyframes tick{0%,8%{opacity:0;scale:1.8}14%,100%{opacity:1;scale:1}}
+.pub path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.pub text{font:700 19px "Instrument Sans",sans-serif;text-anchor:middle;fill:var(--ink)}.pub .in-tile rect,.pub .shelf{fill:#fff;stroke:var(--ink);stroke-width:3.500}.pub .gate{fill:var(--violet);stroke:var(--ink);stroke-width:3.500}.pub .tickmark{stroke:#fff;stroke-width:7}.pub .slots rect{fill:var(--violet)}
+.in .pub svg>path:first-of-type{stroke-dasharray:9 11;animation:flow 1.1s linear infinite}.in .pub .slots rect{animation:land 5s infinite}.pub .slots rect:nth-child(2){animation-delay:.5s!important}.pub .slots rect:nth-child(3){animation-delay:1s!important}.pub .slots rect:nth-child(4){animation-delay:1.5s!important}.pub .slots rect:nth-child(5){animation-delay:2s!important}.pub .slots rect:nth-child(6){animation-delay:2.5s!important}
+@keyframes flow{to{stroke-dashoffset:-20}}@keyframes land{0%,6%{opacity:.12}12%,96%{opacity:1}100%{opacity:.12}}
 .chain{align-content:center;justify-items:start;gap:.55rem;padding-left:4%}.chain i{font:700 clamp(1.05rem,1.9vw,1.5rem)/1 "Instrument Sans",sans-serif;padding:.95rem 1.5rem;border:2.5px solid var(--ink);background:#fff;margin-left:calc(var(--n)*11%)}.chain i:last-child{background:var(--ink);color:#fff}
 .chain i:nth-child(1){--n:0}.chain i:nth-child(2){--n:1}.chain i:nth-child(3){--n:2}.chain i:nth-child(4){--n:3}.chain i:nth-child(5){--n:4}.in .chain i{animation:drop 5s infinite;animation-delay:calc(var(--n)*.3s)}
 @keyframes drop{0%{opacity:0;translate:-2rem 0}8%,100%{opacity:1;translate:0 0}}

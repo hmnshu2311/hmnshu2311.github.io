@@ -22,12 +22,13 @@
   ask.hidden = false;
   const text = (sel) => { const t = $(sel).textContent.trim().replace(/\s+/g, ' '); return t[0].toUpperCase() + t.slice(1); };
   const plans = {
-    engineer: ['[data-x=invoices]', '[data-x=invoices-tools]', '[data-x=master]'],
-    platform: ['[data-x=ai]', '[data-x=ai-tools]', '[data-x=degree]'],
-    specialist: ['[data-x=orders]', '[data-x=orders-tools]', '[data-x=agentic]'],
-    lead: ['[data-x=py]', '[data-x=py-tools]', '[data-x=master]']
+    // best evidence, also relevant, tools, credentials
+    engineer: ['[data-x=invoices]', '[data-x=quotes]', '[data-x=invoices-tools]', '[data-x=master]'],
+    platform: ['[data-x=ai]', '[data-x=pipeline]', '[data-x=ai-tools]', '[data-x=degree]'],
+    specialist: ['[data-x=pipeline]', '[data-x=orders]', '[data-x=orders-tools]', '[data-x=agentic]'],
+    lead: ['[data-x=py]', '[data-x=ai]', '[data-x=py-tools]', '[data-x=master]']
   };
-  const steps = (role) => ['.name', '[data-x=now]', '[data-x=years]', ...plans[role]].map((sel, i) => ({ sel, cell: cells[i], line: ['Reading the name', 'Finding the current role', 'Checking experience', 'Looking for evidence', 'Reading the tools', 'Checking credentials'][i] }));
+  const steps = (role) => ['.name', '[data-x=now]', '[data-x=years]', ...plans[role]].map((sel, i) => ({ sel, cell: cells[i], line: ['Reading the name', 'Finding the current role', 'Checking experience', 'Looking for evidence', 'Finding more evidence', 'Reading the tools', 'Checking credentials'][i] }));
   // visit in page order so the bot doesn't zigzag
   const route = (role) => steps(role).map((s) => ({ ...s, y: docTop($(s.sel)) })).sort((a, b) => a.y - b.y);
 
