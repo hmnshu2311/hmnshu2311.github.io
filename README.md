@@ -1,42 +1,42 @@
 # Himanshu Garg portfolio
 
-Personal website of Himanshu Garg, live at **https://hmnshu2311.github.io/**
+Two designs of the same portfolio. Neither links to the other, so each can be shared on its own.
 
-It is a plain HTML, CSS and JavaScript site. There is no framework, no build step, no tracking and no external requests, so nothing needs installing or upgrading to keep it running.
+| Address | Design | Folder |
+| --- | --- | --- |
+| https://hmnshu2311.github.io/ | Interactive, with a bot that fills in screening notes | top level |
+| https://hmnshu2311.github.io/profile/ | Classic | `profile/` |
+
+Both are plain HTML, CSS and JavaScript. There is no framework, no build step, no tracking and no external requests, so nothing needs installing or upgrading.
 
 ## What is where
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | All the text on the site, in the order it appears |
-| `Himanshu-Garg-Resume.pdf` | The résumé behind every "Download résumé" link |
-| `assets/css/site.css` | Colours, type and layout (colours are listed at the top) |
-| `assets/js/site.js` | Menu, hero animation, copy-email button |
-| `assets/img/` | Browser icon and the picture shown when the link is shared |
-| `assets/fonts/` | Self-hosted fonts and their licences |
+| `index.html` and `profile/index.html` | All the text, one file per design |
+| `Himanshu-Garg-Resume.pdf` | The resume both designs download |
+| `assets/` and `profile/assets/` | Colours and layout (`css`), behaviour (`js`), pictures and fonts |
+| `assets/js/bot.js` | The bot. The list called `plans` decides what it looks for in each hiring role |
 | `404.html` | Shown when someone follows a broken link |
 
 ## Change some text
 
 1. Open `index.html` on GitHub and click the pencil icon.
-2. Press Ctrl+F, search for the words you want to change, and edit only the words, not the `<tags>` around them.
-3. Click **Commit changes**. The live site updates in a minute or two.
+2. Press Ctrl+F, find the words you want to change, and edit only the words, not the `<tags>` around them.
+3. Click **Commit changes**. The live site normally updates within a few minutes.
+4. If the same fact appears in the other design, repeat this in `profile/index.html`.
 
-If something looks wrong afterwards, open the **History** of the file, pick the previous version and copy it back.
+The bot copies its answers from the page, so its notes update by themselves.
 
-## Replace the résumé
+If something looks wrong afterwards, open the **History** of the file and copy the previous version back.
+
+## Replace the resume
 
 1. Name the new file exactly `Himanshu-Garg-Resume.pdf`.
 2. On the repository's main page choose **Add file**, then **Upload files**, and drop it in.
-3. Click **Commit changes**.
+3. Click **Commit changes**. Both designs use the new file.
 
-The repository and the file are public, so leave out anything you would not post openly.
-
-## Add a case study
-
-In `index.html`, find a block that starts with `<details class="case"` and ends with `</details>`. Copy the whole block, paste it below, give it a new `id`, and replace the text.
-
-Yellow highlights (`<mark>`) are only used for figures that also appear in the résumé.
+The repository and its history are public, so leave out anything you would not post openly.
 
 ## Connect a custom domain
 
@@ -53,6 +53,4 @@ Yellow highlights (`<mark>`) are only used for figures that also appear in the r
    | CNAME | `www` | `hmnshu2311.github.io` |
 
 4. Once GitHub shows the check has passed, which can take up to a day, tick **Enforce HTTPS**.
-5. Replace `https://hmnshu2311.github.io/` with the new address in `index.html`, `robots.txt` and `sitemap.xml`.
-
-The old address keeps working and forwards to the new one.
+5. Replace `https://hmnshu2311.github.io/` with the new address in both `index.html` files, `assets/js/bot.js`, `robots.txt` and `sitemap.xml`.

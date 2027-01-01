@@ -72,7 +72,24 @@
     });
   });
 
-  /* ---- Hero: the résumé being read ---- */
+  /* ---- Drawings that need counting ---- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const dots = $('.dots svg');
+  if (dots) { // one dot is 10 people; the 20 gold dots stand for 200 incidents
+    for (let i = 0; i < 500; i++) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', 10 + (i % 25) * 15.8); c.setAttribute('cy', 10 + Math.floor(i / 25) * 18); c.setAttribute('r', 4.6);
+      c.setAttribute('fill', (i * 137 + 11) % 500 < 20 ? '#ffdc5a' : '#7fb5a1');
+      dots.append(c);
+    }
+    const note = document.createElementNS(NS, 'text');
+    note.setAttribute('x', 5); note.setAttribute('y', 390); note.textContent = 'One dot is 10 people. Gold dots add up to 200 incidents.';
+    dots.append(note);
+  }
+  const grid = $('.grid');
+  if (grid) for (let i = 0; i < 48; i++) { const s = document.createElement('i'); s.style.setProperty('--n', i); grid.append(s); }
+
+  /* ---- Hero: the resume being read ---- */
   const reader = $('#reader');
   if (!reader) return;
   const stage = $('.reader-stage', reader);
