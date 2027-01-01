@@ -45,7 +45,14 @@
     if (!(el instanceof HTMLDetailsElement)) return;
     el.open = true;
     // Wait for the previously open case to close, then line this one up.
-    setTimeout(() => el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }), calm ? 0 : 330);
+    const line = () => el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    setTimeout(line, calm ? 0 : 430);
+    // Late fonts or a slow close can nudge it under the header, so check once more.
+    let moved = false; const mark = () => { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, mark, { passive: true, once: true }));
+    Promise.resolve(document.fonts && document.fonts.ready).then(() => setTimeout(() => {
+      if (!moved && el.open && Math.abs(el.getBoundingClientRect().top - 68) > 4) line();
+    }, 1300));
   };
   addEventListener('hashchange', () => openCase(location.hash));
   document.addEventListener('click', (e) => {

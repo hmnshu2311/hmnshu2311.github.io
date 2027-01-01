@@ -49,6 +49,8 @@
     const to = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)), d = Math.abs(to - from);
     if (d > 4) await tween(Math.min(1050, 380 + d * .16), my, (t) => scrollTo(0, from + (to - from) * t));
   };
+  // Jump straight to a card. scrollIntoView can't do it, because a stuck card already looks in place.
+  const land = (card) => { const cs = getComputedStyle(card); scrollTo(0, docTop(card) - (cs.position === 'sticky' ? parseFloat(cs.top) : 80)); };
   const box = (el, word) => { // the exact words if we're given some, otherwise the element
     if (word) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const i = w.currentNode.data.indexOf(word); if (i > -1) { const r = document.createRange(); r.setStart(w.currentNode, i); r.setEnd(w.currentNode, i + word.length); return r.getBoundingClientRect(); } } }
     const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect();
@@ -100,7 +102,7 @@
   /* ---- Skills: the bot shows where each one was used ---- */
   $('#chips').addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b || busy) return; const my = ++token, word = b.textContent, card = document.getElementById(b.dataset.go), kit = $('.kit', card);
-    if (calm) { card.scrollIntoView(); return; }
+    if (calm) { land(card); return; }
     const r = b.getBoundingClientRect(); say.textContent = `Finding ${word}`; put(r.right - 24, r.bottom - 16); bot.classList.remove('quiet'); bot.classList.add('on'); frame.classList.remove('on');
     try { await goTo(kit, my); await capture(kit, my, word); say.textContent = `${word}: used here`; await wait(3200, my); frame.classList.remove('on'); bot.classList.remove('on'); } catch { frame.classList.remove('on'); }
   });
@@ -111,5 +113,14 @@
   /* ---- Idle: waits beside the button ---- */
   const rest = () => { if (busy || calm) return; const r = run.getBoundingClientRect(), seen = r.bottom > 60 && r.top < innerHeight && scrollY < 40; if (seen) { say.textContent = after.hidden ? 'Ready when you are' : 'All yours'; innerWidth < 960 ? put(r.right - 44, r.bottom - 30) : put(r.right - 14, r.top + r.height * .42 - 6); } bot.classList.toggle('on', seen); bot.classList.toggle('quiet', seen && innerWidth < 960); };
   addEventListener('scroll', () => { if (!busy && !frame.classList.contains('on')) rest(); }, { passive: true }); addEventListener('resize', rest);
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(rest, 500));
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  fonts.then(() => setTimeout(rest, 500));
+
+  /* ---- Links such as /#ai-pipeline: line the page up again once everything has loaded ---- */
+  const aim = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (aim) {
+    let moved = false; const mark = () => { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, mark, { passive: true, once: true }));
+    Promise.all([fonts, new Promise((ok) => (document.readyState === 'complete' ? ok() : addEventListener('load', ok, { once: true })))]).then(() => requestAnimationFrame(() => { if (!moved && !busy) aim.matches('.card') ? land(aim) : aim.scrollIntoView(); }));
+  }
 })();
